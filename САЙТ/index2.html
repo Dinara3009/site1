@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <title>Контакты</title>
+    <style>
+
+        .navbar-toggler {
+            border: 2px solid #6b3d4f;
+            padding: 8px 12px;
+            display: none;
+        }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='%236b3d4f' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .navbar-collapse {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        @media (max-width: 991px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .navbar-collapse {
+                flex-direction: column;
+                gap: 15px;
+                padding: 20px 0;
+                background-color: #FAF6F1;
+                border-radius: 10px;
+                margin-top: 15px;
+            }
+
+            .navbar-collapse .nav-link {
+                width: 100%;
+                text-align: center;
+                padding: 12px;
+            }
+
+            .navbar-collapse .cart-icon {
+                margin: 10px auto;
+            }
+
+            .nav {
+                flex-direction: column;
+            }
+
+            .navbar-brand {
+                order: -1;
+                margin-bottom: 10px;
+            }
+        }
+
+        .rounded-popup {
+            border-radius: 20px !important;
+        }
+        .swal2-title {
+            font-family: 'Georgia', serif !important;
+            color: #4a2c2c !important;
+        }
+        .swal2-html-container {
+            font-family: 'Arial', sans-serif !important;
+            color: #666 !important;
+        }
+    </style>
+</head>
+<body>
+<header class="header">
+    <nav class="navbar navbar-expand-lg">
+        <div class="container-fluid">
+
+            <a href="#" class="navbar-brand">🏛️</a>
+            
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Переключить навигацию">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <a href="index.html" class="nav-link">Главная</a>
+                <a href="index2.html" class="nav-link">Контакты</a>
+                <a href="index3.html" class="nav-link">События</a>
+                <a href="index4.html" class="nav-link">О нас</a>
+                <a href="index5.html" class="cart-icon" title="Корзина">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+</header>
+
+    <main class="main-content">
+        <section class="location-section">
+            <h1 class="section-title">Где нас найти?</h1>
+            <div class="building-photo-wrapper">
+                <img src="img/14.2.1.jpg" alt="Здание" class="building-photo">
+            </div>
+            <p class="address">Санкт-Петербург, набережная реки Фонтанки, дом 21</p>
+            <div class="contacts-info">
+                <div class="contact-item">
+                    <span class="label">Телефон:</span>
+                    <a href="tel:+78125550192" class="value">+7 (812) 555-01-92</a>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="label">Почта:</span>
+                    <a href="mailto:hello@armh20.ru" class="value">hello@arhiv20.ru</a>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="label">Социальные сети:</span>
+                    <div class="social-icons">
+                        <a href="#" class="social-link">VK</a>
+                        <a href="#" class="social-link">е-mail</a>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <span class="label">График работы:</span>
+                    <span class="value schedule">ежедневно с 11.00 до 21.00</span>
+                </div>
+            </div>
+        </section>
+        <section class="form-section">
+            <h2 class="section-title">Остались вопросы?</h2>
+            <div class="form-map-container">
+                <div class="form-wrapper">
+                    <form class="contact-form">
+                        <label for="name" class="form-label">Имя*</label>
+                        <input type="text" id="name" placeholder="" class="form-input">
+                        
+                        <label for="email" class="form-label">Почта*</label>
+                        <input type="email" id="email" placeholder="" class="form-input">
+                        
+                        <p class="required-note">*Обязательное для заполнения поле</p>
+                        
+                        <label for="message" class="form-label">Сообщение</label>
+                        <textarea id="message" class="form-textarea"></textarea>
+                        
+                        <p class="privacy-note">Заполняя форму, вы даете согласие на обработку персональных данных</p>
+                        
+                        <button type="submit" class="submit-btn">Отправить</button>
+                    </form>
+                </div>
+                <div class="map-wrapper">
+                    <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A03e8108864b893d5bb6aee00e5e2b3402a9b4bd4bba4b9e02977f0303f106dcb&amp;source=constructor" width="500" height="400" frameborder="0"></iframe>
+                </div> 
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo-section">
+      <div class="footer-logo">
+        🏛️ Архив2.0
+      </div>
+    </div>
+    <div class="footer-text-section">
+      <p>Политика конфиденциальности</p>
+      <p>и обработка персональных данных</p>
+      <p>График работы: Ежедневно 11:00 - 21:00</p>
+    </div>
+    <div class="footer-social-section">
+          <p>Мы в социальных сетях</p>
+          <div class="social-icons">
+            <a href="#">e-mail</a>
+            <a href="#">VK</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" 
+     integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    const contactForm = document.querySelector('.contact-form');
+    
+    contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        Swal.fire({
+            title: 'Спасибо!',
+            text: 'Ваше обращение успешно отправлено. Мы свяжемся с вами в ближайшее время.',
+            icon: 'success',
+            confirmButtonText: 'Отлично!',
+            confirmButtonColor: '#4a7c6f',
+            background: '#FAF6F1',
+            color: '#4a2c2c',
+            customClass: {
+                popup: 'rounded-popup'
+            }
+        }).then((result) => {
+            if (result.isConfirmed) {
+                contactForm.reset();
+            }
+        });
+    });
+</script>
+
+<script>
+    function updateCartCount() {
+        let cartItems = localStorage.getItem('cartItems');
+        let count = 0;
+        
+        if (cartItems) {
+            try {
+                cartItems = JSON.parse(cartItems);
+                count = cartItems.length || 0;
+            } catch (e) {
+                count = 0;
+            }
+        }
+        const cartBadge = document.getElementById('cartCount');
+        if (cartBadge) {
+            cartBadge.textContent = count;
+            if (count > 0) {
+                cartBadge.style.display = 'flex';
+            } else {
+                cartBadge.style.display = 'none';
+            }
+        }
+    }
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+</script>
+</body>
+</html>
